@@ -1,0 +1,63 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.golde.bukkit.corpsereborn'
+
+repositories {
+    // BuildTools installs the full Spigot server JARs, including CraftBukkit and NMS.
+    mavenLocal {
+        // Only the bundled server artifact is needed; no Spigot parent POM or transitives.
+        metadataSources { artifact() }
+        content { includeModule('org.spigotmc', 'spigot') }
+    }
+    mavenCentral {
+        content { excludeGroup('org.spigotmc') }
+    }
+}
+
+sourceSets {
+    main {
+        java.setSrcDirs(['CorpseReborn-Base/src'])
+        resources.setSrcDirs(['CorpseReborn-Base'])
+        resources.include('plugin.yml')
+    }
+    v1_8_R3 {
+        java.setSrcDirs(['CorpseReborn-v1_8_R3/src'])
+    }
+    v1_12_R1 {
+        java.setSrcDirs(['CorpseReborn-v1_12_R1/src'])
+    }
+}
+
+// Base uses the 1.12 API for guarded off-hand calls. Each NMS implementation
+// compiles against its own server JAR and sees only the compiled base classes.
+def spigot18 = 'org.spigotmc:spigot:1.8.8-R0.1-SNAPSHOT'
+def spigot112 = 'org.spigotmc:spigot:1.12.2-R0.1-SNAPSHOT'
+
+dependencies {
+    compileOnly(spigot112) { transitive = false }
+    v1_8_R3CompileOnly sourceSets.main.output
+    v1_8_R3CompileOnly(spigot18) { transitive = false }
+    v1_12_R1CompileOnly sourceSets.main.output
+    v1_12_R1CompileOnly(spigot112) { transitive = false }
+
+    testImplementation(spigot112) { transitive = false }
+    testImplementation 'junit:junit:4.13.2'
+}
+
+java {
+    // Older javac versions reject the legacy Spigot PlayerInfoData metadata.
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 8
+}
+
+tasks.named('jar', Jar) {
+    archiveFileName = 'CorpseReborn.jar'
+    from sourceSets.v1_8_R3.output, sourceSets.v1_12_R1.output
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}

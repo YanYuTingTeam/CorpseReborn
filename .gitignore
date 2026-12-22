@@ -1,6 +1,6 @@
+.gradle/
+build/
+.idea/
+*.iml
 .settings/
 bin/
-
-DUMMY/
-Export/*
-!Export/mergejars.bat

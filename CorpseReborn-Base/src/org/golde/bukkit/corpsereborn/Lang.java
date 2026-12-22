@@ -17,7 +17,7 @@ public class Lang {
 	private static String username;
 	private static List<String> finishLootingMessage = new ArrayList<String>();
 
-	public static String getInventoryName(Player p){return guiName.replaceAll("%corpse%", p.getName()).replaceAll("&", "ง");}
+	public static String getInventoryName(Player p){return guiName.replaceAll("%corpse%", p.getName()).replaceAll("&", "ยง");}
 
 	@Deprecated
 	public static String getUsername(Player p, String overrideUsername){
@@ -26,7 +26,7 @@ public class Lang {
 
 	public static String getUsername(String pUsername, String overrideUsername){
 		if(overrideUsername == null){
-			overrideUsername = username.replaceAll("%corpse%", pUsername).replaceAll("&", "ง");
+			overrideUsername = username.replaceAll("%corpse%", pUsername).replaceAll("&", "ยง");
 		}
 
 		if(overrideUsername.length() > 16) {
@@ -46,7 +46,7 @@ public class Lang {
 		List<String> toReturn = new ArrayList<String>();
 
 		for(String repl : finishLootingMessage) {
-			toReturn.add(repl.replaceAll("%corpse%", name).replaceAll("&", "ง"));
+			toReturn.add(repl.replaceAll("%corpse%", name).replaceAll("&", "ยง"));
 		}
 
 		return toReturn;

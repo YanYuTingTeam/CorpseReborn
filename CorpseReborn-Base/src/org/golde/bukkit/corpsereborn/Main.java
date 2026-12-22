@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Random;
 
 import org.bukkit.Bukkit;
@@ -30,8 +29,6 @@ import org.golde.bukkit.corpsereborn.listeners.PlayerRespawn;
 import org.golde.bukkit.corpsereborn.listeners.WorldguardListener;
 import org.golde.bukkit.corpsereborn.nms.Corpses;
 
-import com.google.common.reflect.ClassPath;
-import com.google.common.reflect.ClassPath.ClassInfo;
 //import com.sk89q.worldguard.bukkit.WorldGuardPlugin;
 
 public class Main extends JavaPlugin {
@@ -83,26 +80,6 @@ public class Main extends JavaPlugin {
 			plugin = this;
 			serverType = ServerType.whatAmI(this);
 			
-			Util.cinfo("");
-			Util.cinfo("");
-			Util.cinfo("&dHello!");
-			Util.cinfo("&dThank you for downloading the 1.16.4 Beta update.");
-			Util.cinfo("&dI know it has been a long time. I just haven't had time with College to work on this Plugin.");
-			Util.cinfo("");
-			Util.cinfo("&dThis 1.16.4 beta version has been tested with the following server versions: ");
-			Util.cinfo("  &a- Spigot: git-Spigot-ff439d1-24c79a1");
-			Util.cinfo("  &a- Paper: git-Paper-366");
-			Util.cinfo("");
-			Util.cinfo("");
-			Util.cinfo("&dIf you find any bugs, please let me know on the GitHub 1.16.4 discussion thread");
-			Util.cinfo("&bhttps://github.com/egold555/CorpseReborn/issues/104");
-			Util.cinfo("");
-			Util.cinfo("");
-			Util.cinfo("&d--Eric Golde");
-			Util.cinfo("");
-			Util.cinfo("");
-			
-			
 			if(!serverType.isCompatible() && !isDev){
 				Util.cinfo("&e====================================================");
 				Util.cinfo("&cHello! You seem to be using a untested server type: ");
@@ -116,31 +93,20 @@ public class Main extends JavaPlugin {
 			ConfigData.checkConfigForMissingOptions();
 
 			loadCorpsesCreator();
+			if (!cont) {
+				return;
+			}
+
 			ConfigData.load();
 			corpseSaveFile = new File(getDataFolder(), "corpses.yml");
 
 			//if(!isDev) {checkForUpdates();}
-
-			if(serverVersion == ServerVersion.UNKNOWN && !isDev){
-				Util.cinfo("&e====================================================");
-				Util.cinfo("&cIt seems like you are using a untested version that I have not explored in detail of why it might not work. If you could please Private Message me on spigot the following (In blue) so I can check out in more detail why this version might not be compatable that would be fantastic :)");
-				Util.cinfo("&b" + Bukkit.getVersion());
-				Util.cinfo("&e====================================================");
-			}
 
 			if(isDev){
 				Util.cinfo("&e====================================================");
 				Util.cinfo("&cDev mode activated. Turn this off before release!");
 				Util.cinfo("&e====================================================");
 			}
-			if (!cont) {
-				return;
-			}
-			
-			if(serverVersion == ServerVersion.v1_16_R3) {
-				Util.cinfo("&bThank you for the 1.16.4 support @ryanopily &c<3");
-			}
-			
 			PluginManager pm = getServer().getPluginManager();
 			pm.registerEvents(new PlayerJoin(), this);
 			pm.registerEvents(new PlayerRespawn(), this);
@@ -148,9 +114,7 @@ public class Main extends JavaPlugin {
 			pm.registerEvents(new PlayerDeath(), this);
 			pm.registerEvents(new InventoryHandle(), this);
 			pm.registerEvents(new ChunkCorpseFix(), this);
-			if(serverVersion.getNiceVersion() != ServerVersion.v1_7){
-				pm.registerEvents(new CowHit(), this);
-			}
+			pm.registerEvents(new CowHit(), this);
 
 			getCommand("spawncorpse").setExecutor(new SpawnCorpse());
 			getCommand("removecorpse").setExecutor(new RemoveCorpseRadius());
@@ -183,7 +147,7 @@ public class Main extends JavaPlugin {
 			if(ConfigData.shouldSaveCorpses()) {
 				if(corpseSaveFile.exists()){
 					YamlConfiguration corpseConfig = YamlConfiguration.loadConfiguration(corpseSaveFile);
-					if(ServerVersion.valueOf(corpseConfig.getString("VERSION")) == Main.serverVersion) { //Different versions save different things to config
+					if(serverVersion.name().equals(corpseConfig.getString("VERSION"))) { //Different versions save different things to config
 
 						YMLCorpse.loadAndSpawnAllCorpses(corpses, corpseConfig);
 					}
@@ -215,7 +179,7 @@ public class Main extends JavaPlugin {
 	@Override
 	public void onDisable(){
 
-		if(ConfigData.shouldSaveCorpses()) {
+		if(corpses != null && corpseSaveFile != null && ConfigData.shouldSaveCorpses()) {
 			YamlConfiguration corpseSave = new YamlConfiguration();
 			YMLCorpse.save(corpses.getAllCorpses(), corpseSave);
 			try {
@@ -226,7 +190,7 @@ public class Main extends JavaPlugin {
 			}
 		}
 
-		try{ //TODO: Null pointer if version is not found
+		try{
 			//remove all cows
 			if(corpses != null) {
 				corpses.removeAllCows();
@@ -262,67 +226,27 @@ public class Main extends JavaPlugin {
 		}
 	}
 
-	private String getServerVersion() {
-		return getServer().getClass().getName().split("\\.")[3];
-	}
-
-	private boolean isVersionSupported(String version) {
-		try {
-			Class.forName("org.golde.bukkit.corpsereborn.nms.nmsclasses.NMSCorpses_"
-					+ version, false, getClassLoader());
-		} catch (Exception e) {
-			return false;
-		}
-		serverVersion = ServerVersion.fromClass(version);
-		return true;
-	}
-
 	public void loadCorpsesCreator() {
-		String version = getServerVersion();
-		if (isVersionSupported(version)) {
-			try {
-				Class<?> subClass = Class
-						.forName("org.golde.bukkit.corpsereborn.nms.nmsclasses.NMSCorpses_"
-								+ version);
-				corpses = (Corpses) subClass.getConstructor().newInstance();
-				Util.info("Version: " + serverVersion);
-			} catch (Exception e) {
-				Util.severe("================================");
-				Util.severe("There was a problem with loading the corpses creator!");
-				Util.severe("================================");
-				cont = false;
-				getServer().getPluginManager().disablePlugin(this);
-			}
+		String serverPackage = getServer().getClass().getPackage().getName();
+		String version = serverPackage.substring(serverPackage.lastIndexOf('.') + 1);
+		serverVersion = ServerVersion.fromClass(version);
+		if (serverVersion == ServerVersion.UNKNOWN) {
+			Util.severe("Unsupported server version: " + version
+					+ ". Supported versions: v1_8_R3 and v1_12_R1.");
 		} else {
-			Util.severe("================================");
-			Util.severe("Server version is not supported!");
-			Util.severe("You are running " + version + ".");
-			Util.severe("The supported versions are: " + getAppendedVersionsSupported() + ".");
-			Util.severe("================================");
-			cont = false;
-			getServer().getPluginManager().disablePlugin(this);
-		}
-	}
-
-	private String getAppendedVersionsSupported() {
-		try {
-			StringBuilder sb = new StringBuilder();
-			List<ClassInfo> classes = ClassPath.from(getClassLoader())
-					.getTopLevelClasses("org.golde.bukkit.corpsereborn.nms.nmsclasses")
-					.asList();
-			for (int i = 0; i < classes.size(); i++) {
-				if (classes.get(i).getSimpleName().startsWith("NMSCorpses_")) {
-					sb.append(classes.get(i).getSimpleName()
-							.replace("NMSCorpses_", ""));
-					if (i != classes.size() - 1) {
-						sb.append(", ");
-					}
-				}
+			try {
+				Class<?> implementation = Class.forName(
+						"org.golde.bukkit.corpsereborn.nms.nmsclasses.NMSCorpses_" + version);
+				corpses = implementation.asSubclass(Corpses.class).getConstructor().newInstance();
+				Util.info("Version: " + serverVersion);
+				return;
+			} catch (ReflectiveOperationException | LinkageError e) {
+				getLogger().log(java.util.logging.Level.SEVERE, "Could not load corpse support for " + version, e);
 			}
-			return sb.toString();
-		} catch (Exception e) {
-			return "Error finding versions";
 		}
+
+		cont = false;
+		getServer().getPluginManager().disablePlugin(this);
 	}
 
 	public static Main getPlugin() {

@@ -3,10 +3,9 @@ name: CorpseReborn
 authors: ["Eric Golde", "Peter Golde", "Virizion"]
 website: https://www.spigotmc.org/resources/corpsereborn.29875/
 version: 2.16.0 BETA
-description: "Dead Bodies in Bukkit! Ported to 1.7.10-1.16.4 versions of Bukkit/Spigot/Paper. Thanks to Virizion for letting me take over and manage his old corpse plugin §4❤§f."
+description: "Dead Bodies in Bukkit! For CraftBukkit/Spigot v1_8_R3 and v1_12_R1. Thanks to Virizion for letting me take over and manage his old corpse plugin §4❤§f."
 load: POSTWORLD
 softdepend: [Multiverse-Core, MultiWorld, WorldGuard]
-api-version: 1.13
 
 commands:
   spawncorpse:

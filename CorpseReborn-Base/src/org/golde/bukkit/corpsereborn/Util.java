@@ -49,7 +49,7 @@ public class Util {
 	}
 
 	public static void cinfo(String text){
-		text = text.replaceAll("&", "ง");
+		text = text.replaceAll("&", "ยง");
 		Bukkit.getConsoleSender().sendMessage(prefix + text);
 	}
 
@@ -183,7 +183,7 @@ public class Util {
 	public static Inventory makeNiceInv(Player p){
 		PlayerInventoryClone inv = new PlayerInventoryClone(p);
 
-		if(Main.serverVersion.getNiceVersion().compareTo(ServerVersion.v1_9 ) >= 0){
+		if(Main.serverVersion == ServerVersion.v1_12_R1){
 			inv.setOffHand(p.getInventory().getItemInOffHand());
 		}
 

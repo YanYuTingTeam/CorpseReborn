@@ -47,7 +47,7 @@ public class CowHit implements Listener{
 	@EventHandler(priority=EventPriority.LOW)
 	public void rightClick(PlayerInteractAtEntityEvent e){
 		try{
-			if(Main.serverVersion.getNiceVersion().compareTo(ServerVersion.v1_10 ) < 0 || e.getHand().equals(EquipmentSlot.HAND)){
+			if(Main.serverVersion != ServerVersion.v1_12_R1 || e.getHand() == EquipmentSlot.HAND){
 				if(handle(e.getPlayer(), e.getRightClicked(), TypeOfClick.RIGHT_CLICK)){
 					e.setCancelled(true);
 				}

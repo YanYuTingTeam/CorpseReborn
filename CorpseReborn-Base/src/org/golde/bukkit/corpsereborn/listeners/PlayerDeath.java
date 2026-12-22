@@ -1,10 +1,14 @@
 package org.golde.bukkit.corpsereborn.listeners;
 
+import java.util.Collection;
+
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.golde.bukkit.corpsereborn.ConfigData;
 import org.golde.bukkit.corpsereborn.Main;
@@ -20,8 +24,8 @@ public class PlayerDeath implements Listener {
 	@EventHandler(priority=EventPriority.HIGHEST, ignoreCancelled = true)
 	public void onPlayerDeath(PlayerDeathEvent e) {
 		try{
-			
-			if(ConfigData.getDamageCausesThatDontCauseACorpse().contains(e.getEntity().getLastDamageCause().getCause())) {
+			if(isBlockedDamageCause(e.getEntity().getLastDamageCause(),
+					ConfigData.getDamageCausesThatDontCauseACorpse())) {
 				return;
 			}
 			
@@ -54,6 +58,10 @@ public class PlayerDeath implements Listener {
 		}
 	}
 	
+	static boolean isBlockedDamageCause(EntityDamageEvent lastDamage, Collection<DamageCause> blockedCauses) {
+		return lastDamage != null && blockedCauses.contains(lastDamage.getCause());
+	}
+
 	private int yawToFacing(float yaw) {
 		int facing = CorpseAPI.ROTATION_NORTH;
 		

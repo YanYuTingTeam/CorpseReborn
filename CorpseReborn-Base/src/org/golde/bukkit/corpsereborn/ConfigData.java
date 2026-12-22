@@ -42,7 +42,7 @@ public class ConfigData {
 	public static boolean shouldSaveCorpses(){return shouldSaveCorpses;}
 	public static boolean shouldRenderArmor() {return shouldRenderArmor;}
 	public static boolean shouldSendDataToEric(){return shouldSendDataToEric;}
-	public static String getInventoryName(Player p){return guiName.replaceAll("%corpse%", p.getName()).replaceAll("&", "ง");}
+	public static String getInventoryName(Player p){return guiName.replaceAll("%corpse%", p.getName()).replaceAll("&", "ยง");}
 	public static List<DamageCause> getDamageCausesThatDontCauseACorpse() {return damageCausesThatDontCauseACorpse;}
 	
 	@Deprecated
@@ -52,7 +52,7 @@ public class ConfigData {
 	
 	public static String getUsername(String pUsername, String overrideUsername){
 		if(overrideUsername == null){
-			overrideUsername = username.replaceAll("%corpse%", pUsername).replaceAll("&", "ง");
+			overrideUsername = username.replaceAll("%corpse%", pUsername).replaceAll("&", "ยง");
 		}
 		
 		if(overrideUsername.length() > 16) {
@@ -72,7 +72,7 @@ public class ConfigData {
 		List<String> toReturn = new ArrayList<String>();
 		
 		for(String repl : finishLootingMessage) {
-			toReturn.add(repl.replaceAll("%corpse%", name).replaceAll("&", "ง"));
+			toReturn.add(repl.replaceAll("%corpse%", name).replaceAll("&", "ยง"));
 		}
 		
 		return toReturn;
@@ -257,10 +257,6 @@ public class ConfigData {
 				}
 			}
 
-			if(Main.serverVersion.compareTo(ServerVersion.v1_8) < 0 && newHitbox){
-				Util.cinfo("&cNew hitboxes and finish-looting-message are disabled because your version ("+Main.serverVersion.name()+") does not support it. Please use 1.8+ for these things to work correctly");
-				newHitbox = false;
-			}
 			if(worldName.equalsIgnoreCase("all")){
 				world = null;
 			}else{

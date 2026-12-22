@@ -74,7 +74,7 @@ public class PlayerInventoryClone {
 			temp--;
 		}
 		
-		if(Main.serverVersion.getNiceVersion().compareTo(ServerVersion.v1_9 ) >= 0){
+		if(Main.serverVersion == ServerVersion.v1_12_R1){
 			// handle off hand.
 			ItemStack stack = pi.getItemInOffHand();
 			if (stack != null && itemsToPlace.contains(stack)) {

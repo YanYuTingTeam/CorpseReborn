@@ -8,7 +8,6 @@ import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.InventoryView;
 import org.golde.bukkit.corpsereborn.ConfigData;
 import org.golde.bukkit.corpsereborn.Main;
-import org.golde.bukkit.corpsereborn.ServerVersion;
 import org.golde.bukkit.corpsereborn.Util;
 import org.golde.bukkit.corpsereborn.dump.ReportError;
 import org.golde.bukkit.corpsereborn.nms.Corpses.CorpseData;
@@ -26,12 +25,9 @@ public class InventoryHandle implements Listener{
 			}
 
 			if(Util.isInventoryEmpty(iv.getTopInventory())){
-				if(Main.serverVersion.getNiceVersion() != ServerVersion.v1_7){
-					List<String> messages = ConfigData.finishLootingMessage(cd.getCorpseName());
-					if(messages != null){
-						
-						event.getPlayer().sendMessage(getRandomString(messages));
-					}
+				List<String> messages = ConfigData.finishLootingMessage(cd.getCorpseName());
+				if(messages != null){
+					event.getPlayer().sendMessage(getRandomString(messages));
 				}
 				Util.removeCorpse(cd);
 			}
