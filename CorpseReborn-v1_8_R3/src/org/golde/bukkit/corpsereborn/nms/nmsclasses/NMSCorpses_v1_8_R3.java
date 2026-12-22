@@ -405,6 +405,10 @@ public class NMSCorpses_v1_8_R3 extends NmsBase implements Corpses {
 			return new PacketPlayOutEntityEquipment(entityId, slot, stack);
 		}
 
+		private PacketPlayOutEntityEquipment getArmorEquipmentPacket(int slot, int inventorySlot) {
+			return getEquipmentPacket(slot, convertBukkitToMc(armorForDisplay(items.getItem(inventorySlot))));
+		}
+
 		@SuppressWarnings("deprecation")
 		public void resendCorpseToEveryone() {
 			PacketPlayOutNamedEntitySpawn spawnPacket = getSpawnPacket();
@@ -412,10 +416,10 @@ public class NMSCorpses_v1_8_R3 extends NmsBase implements Corpses {
 			PacketPlayOutRelEntityMove movePacket = getMovePacket();
 			PacketPlayOutPlayerInfo infoPacket = getInfoPacket();
 			final PacketPlayOutPlayerInfo removeInfo = getRemoveInfoPacket();
-			final PacketPlayOutEntityEquipment helmetInfo = getEquipmentPacket(4, convertBukkitToMc(items.getItem(1)));
-			final PacketPlayOutEntityEquipment chestplateInfo = getEquipmentPacket(3, convertBukkitToMc(items.getItem(2)));
-			final PacketPlayOutEntityEquipment leggingsInfo = getEquipmentPacket(2, convertBukkitToMc(items.getItem(3)));
-			final PacketPlayOutEntityEquipment bootsInfo = getEquipmentPacket(1, convertBukkitToMc(items.getItem(4)));
+			final PacketPlayOutEntityEquipment helmetInfo = getArmorEquipmentPacket(4, 1);
+			final PacketPlayOutEntityEquipment chestplateInfo = getArmorEquipmentPacket(3, 2);
+			final PacketPlayOutEntityEquipment leggingsInfo = getArmorEquipmentPacket(2, 3);
+			final PacketPlayOutEntityEquipment bootsInfo = getArmorEquipmentPacket(1, 4);
 			final PacketPlayOutEntityEquipment mainhandInfo = getEquipmentPacket(0, convertBukkitToMc(items.getItem(slot+45)));
 			final List<Player> toSend = loc.getWorld().getPlayers();
 			for (Player p : toSend) {
@@ -452,10 +456,10 @@ public class NMSCorpses_v1_8_R3 extends NmsBase implements Corpses {
 			PacketPlayOutRelEntityMove movePacket = getMovePacket();
 			PacketPlayOutPlayerInfo infoPacket = getInfoPacket();
 			final PacketPlayOutPlayerInfo removeInfo = getRemoveInfoPacket();
-			final PacketPlayOutEntityEquipment helmetInfo = getEquipmentPacket(4, convertBukkitToMc(items.getItem(1)));
-			final PacketPlayOutEntityEquipment chestplateInfo = getEquipmentPacket(3, convertBukkitToMc(items.getItem(2)));
-			final PacketPlayOutEntityEquipment leggingsInfo = getEquipmentPacket(2, convertBukkitToMc(items.getItem(3)));
-			final PacketPlayOutEntityEquipment bootsInfo = getEquipmentPacket(1, convertBukkitToMc(items.getItem(4)));
+			final PacketPlayOutEntityEquipment helmetInfo = getArmorEquipmentPacket(4, 1);
+			final PacketPlayOutEntityEquipment chestplateInfo = getArmorEquipmentPacket(3, 2);
+			final PacketPlayOutEntityEquipment leggingsInfo = getArmorEquipmentPacket(2, 3);
+			final PacketPlayOutEntityEquipment bootsInfo = getArmorEquipmentPacket(1, 4);
 			final PacketPlayOutEntityEquipment mainhandInfo = getEquipmentPacket(0, convertBukkitToMc(items.getItem(slot+45)));
 			PlayerConnection conn = ((CraftPlayer) p).getHandle().playerConnection;
 			p.sendBlockChange(Util.bedLocation(loc),

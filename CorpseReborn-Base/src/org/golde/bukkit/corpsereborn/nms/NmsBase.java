@@ -8,6 +8,9 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.InventoryView;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.golde.bukkit.corpsereborn.ConfigData;
@@ -25,6 +28,22 @@ public abstract class NmsBase {
 	public static final Class ENTITY_CLASS = Cow.class;
 
 	protected HashMap<LivingEntity, CorpseData> allSlimes = new HashMap<LivingEntity, CorpseData>();
+
+	// The loot inventory keeps the real item; only the equipment packet uses this copy.
+	protected static ItemStack armorForDisplay(ItemStack armor) {
+		if (armor == null || !armor.hasItemMeta()) {
+			return armor;
+		}
+		ItemMeta meta = armor.getItemMeta();
+		if (!(meta instanceof LeatherArmorMeta)) {
+			return armor;
+		}
+
+		ItemStack displayArmor = armor.clone();
+		((LeatherArmorMeta) meta).setColor(null);
+		displayArmor.setItemMeta(meta);
+		return displayArmor;
+	}
 
 	public void spawnSlimeForCorpse(CorpseData corpseData)
 	{

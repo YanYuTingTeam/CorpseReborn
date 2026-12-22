@@ -434,6 +434,10 @@ public class NMSCorpses_v1_12_R1 extends NmsBase implements Corpses {
 			return new PacketPlayOutEntityEquipment(entityId, slot, stack);
 		}
 
+		private PacketPlayOutEntityEquipment getArmorEquipmentPacket(EnumItemSlot slot, int inventorySlot) {
+			return getEquipmentPacket(slot, convertBukkitToMc(armorForDisplay(items.getItem(inventorySlot))));
+		}
+
 		@SuppressWarnings("deprecation")
 		public void resendCorpseToEveryone() {
 			PacketPlayOutNamedEntitySpawn spawnPacket = getSpawnPacket();
@@ -441,10 +445,10 @@ public class NMSCorpses_v1_12_R1 extends NmsBase implements Corpses {
 			PacketPlayOutRelEntityMove movePacket = getMovePacket();
 			PacketPlayOutPlayerInfo infoPacket = getInfoPacket();
 			final PacketPlayOutPlayerInfo removeInfo = getRemoveInfoPacket();
-			final PacketPlayOutEntityEquipment helmetInfo = getEquipmentPacket(EnumItemSlot.HEAD, convertBukkitToMc(items.getItem(1)));
-			final PacketPlayOutEntityEquipment chestplateInfo = getEquipmentPacket(EnumItemSlot.CHEST, convertBukkitToMc(items.getItem(2)));
-			final PacketPlayOutEntityEquipment leggingsInfo = getEquipmentPacket(EnumItemSlot.LEGS, convertBukkitToMc(items.getItem(3)));
-			final PacketPlayOutEntityEquipment bootsInfo = getEquipmentPacket(EnumItemSlot.FEET, convertBukkitToMc(items.getItem(4)));
+			final PacketPlayOutEntityEquipment helmetInfo = getArmorEquipmentPacket(EnumItemSlot.HEAD, 1);
+			final PacketPlayOutEntityEquipment chestplateInfo = getArmorEquipmentPacket(EnumItemSlot.CHEST, 2);
+			final PacketPlayOutEntityEquipment leggingsInfo = getArmorEquipmentPacket(EnumItemSlot.LEGS, 3);
+			final PacketPlayOutEntityEquipment bootsInfo = getArmorEquipmentPacket(EnumItemSlot.FEET, 4);
 			final PacketPlayOutEntityEquipment mainhandInfo = getEquipmentPacket(EnumItemSlot.MAINHAND, convertBukkitToMc(items.getItem(slot+45)));
 			final PacketPlayOutEntityEquipment offhandInfo = getEquipmentPacket(EnumItemSlot.OFFHAND, convertBukkitToMc(items.getItem(7)));
 			final List<Player> toSend = loc.getWorld().getPlayers();
@@ -483,10 +487,10 @@ public class NMSCorpses_v1_12_R1 extends NmsBase implements Corpses {
 			PacketPlayOutRelEntityMove movePacket = getMovePacket();
 			PacketPlayOutPlayerInfo infoPacket = getInfoPacket();
 			final PacketPlayOutPlayerInfo removeInfo = getRemoveInfoPacket();
-			final PacketPlayOutEntityEquipment helmetInfo = getEquipmentPacket(EnumItemSlot.HEAD, convertBukkitToMc(items.getItem(1)));
-			final PacketPlayOutEntityEquipment chestplateInfo = getEquipmentPacket(EnumItemSlot.CHEST, convertBukkitToMc(items.getItem(2)));
-			final PacketPlayOutEntityEquipment leggingsInfo = getEquipmentPacket(EnumItemSlot.LEGS, convertBukkitToMc(items.getItem(3)));
-			final PacketPlayOutEntityEquipment bootsInfo = getEquipmentPacket(EnumItemSlot.FEET, convertBukkitToMc(items.getItem(4)));
+			final PacketPlayOutEntityEquipment helmetInfo = getArmorEquipmentPacket(EnumItemSlot.HEAD, 1);
+			final PacketPlayOutEntityEquipment chestplateInfo = getArmorEquipmentPacket(EnumItemSlot.CHEST, 2);
+			final PacketPlayOutEntityEquipment leggingsInfo = getArmorEquipmentPacket(EnumItemSlot.LEGS, 3);
+			final PacketPlayOutEntityEquipment bootsInfo = getArmorEquipmentPacket(EnumItemSlot.FEET, 4);
 			final PacketPlayOutEntityEquipment mainhandInfo = getEquipmentPacket(EnumItemSlot.MAINHAND, convertBukkitToMc(items.getItem(slot+45)));
 			final PacketPlayOutEntityEquipment offhandInfo = getEquipmentPacket(EnumItemSlot.OFFHAND, convertBukkitToMc(items.getItem(7)));
 			PlayerConnection conn = ((CraftPlayer) p).getHandle().playerConnection;
